@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/mmkv",
-  "version": "4.3.0-alpha.1",
+  "version": "4.3.0-alpha.2",
   "description": "Adapter for react-native-mmkv (MIT): fast synchronous key-value storage on the desktop renderer",
   "license": "MIT",
   "repository": {
@@ -23,7 +23,7 @@
     "react-native": "0.87.x",
     "react-native-mmkv": "4.3.x",
     "react-native-nitro-modules": "0.37.x",
-    "@react-native-gpui/nitro-modules": "0.37.0-alpha.1"
+    "@react-native-gpui/nitro-modules": "0.37.0-alpha.2"
   },
   "publishConfig": {
     "access": "public",

@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/unistyles",
-  "version": "3.8.0-alpha.1",
+  "version": "3.8.0-alpha.2",
   "description": "Adapter for react-native-unistyles (MIT): themes, breakpoints, media queries and runtime values on the desktop renderer",
   "license": "MIT",
   "repository": {
@@ -28,7 +28,7 @@
     "react-native": "0.87.x",
     "react-native-unistyles": "3.8.x",
     "react-native-nitro-modules": "0.37.x",
-    "@react-native-gpui/nitro-modules": "0.37.0-alpha.1"
+    "@react-native-gpui/nitro-modules": "0.37.0-alpha.2"
   },
   "codegenConfig": {
     "name": "GPUIUnistylesSpec",

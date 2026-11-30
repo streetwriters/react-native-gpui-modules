@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/config",
-  "version": "1.7.0-alpha.1",
+  "version": "1.7.0-alpha.2",
   "description": "Adapter for react-native-config (MIT): exposes the values of the .env file to JavaScript on desktop",
   "license": "MIT",
   "main": "src/index.ts",

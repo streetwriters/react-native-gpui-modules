@@ -2,6 +2,10 @@
 
 All notable changes to `@react-native-gpui/nitro-modules` are listed here. Each version's section becomes the notes of its GitHub release.
 
+## 0.37.0-alpha.2 - 2026-11-30
+
+- Published from CI through npm trusted publishing (OIDC) instead of an npm token.
+
 ## 0.37.0-alpha.1 - 2026-11-27
 
 - First release, for `react-native-nitro-modules` 0.37.x.

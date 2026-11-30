@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/gpui-kit",
-  "version": "0.0.1-alpha.1",
+  "version": "0.0.1-alpha.2",
   "description": "Adapter for GPUI Kit (longbridge/gpui-component): its components as React Native components on desktop",
   "license": "MIT",
   "repository": {

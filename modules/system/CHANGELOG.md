@@ -2,6 +2,10 @@
 
 All notable changes to `@react-native-gpui/system` are listed here. Each version's section becomes the notes of its GitHub release.
 
+## 0.0.3 - 2026-11-30
+
+- Published from CI through npm trusted publishing (OIDC) instead of an npm token.
+
 ## 0.0.2 - 2026-11-24
 
 - Builds on Windows: the jump list's `windows` crate is now a dependency.

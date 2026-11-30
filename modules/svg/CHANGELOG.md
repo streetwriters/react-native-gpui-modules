@@ -2,6 +2,10 @@
 
 All notable changes to `@react-native-gpui/svg` are listed here. Each version's section becomes the notes of its GitHub release.
 
+## 15.15.0-alpha.2 - 2026-11-30
+
+- Published from CI through npm trusted publishing (OIDC) instead of an npm token.
+
 ## 15.15.0-alpha.1 - 2026-11-12
 
 - A drawing is looked up by a structural hash of its props, children, frame size and scale, so a render that finds it builds no document string. Before, every render built and escaped the whole SVG document just to hash it, even when the raster was cached.

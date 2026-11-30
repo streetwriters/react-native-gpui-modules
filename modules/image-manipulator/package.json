@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/image-manipulator",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Crops, resizes, rotates, flips and re-encodes images for React Native GPUI apps, shaped like expo-image-manipulator",
   "license": "MIT",
   "repository": {

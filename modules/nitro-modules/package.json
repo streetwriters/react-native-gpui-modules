@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/nitro-modules",
-  "version": "0.37.0-alpha.1",
+  "version": "0.37.0-alpha.2",
   "description": "Adapter for react-native-nitro-modules (MIT): runs Nitro Hybrid Objects and Nitro Views written in C++ on the desktop renderer",
   "license": "MIT",
   "repository": {

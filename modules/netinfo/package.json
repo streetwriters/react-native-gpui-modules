@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/netinfo",
-  "version": "11.4.0",
+  "version": "11.4.1",
   "description": "Adapter for @react-native-community/netinfo (MIT): reports the connection state of the machine",
   "license": "MIT",
   "main": "src/index.ts",

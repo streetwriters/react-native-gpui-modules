@@ -2,10 +2,11 @@
 
 All notable changes to `@react-native-gpui/pdf` are listed here. Each version's section becomes the notes of its GitHub release.
 
-## Unreleased
+## 0.0.3 - 2026-11-30
 
 - `THIRD_PARTY_NOTICES.md` is no longer regenerated on `prepack`, so packing needs no network access; run `npm run notices` after changing the pinned runtime revision.
 - Builds against gpui-fast `1ad3cc3`.
+- Published from CI through npm trusted publishing (OIDC) instead of an npm token.
 
 ## 0.0.2 - 2026-11-12
 

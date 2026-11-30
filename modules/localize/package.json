@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/localize",
-  "version": "3.7.0-alpha.1",
+  "version": "3.7.0-alpha.2",
   "description": "Adapter for react-native-localize (MIT): the locale, calendar, units and time zone of the machine",
   "license": "MIT",
   "main": "src/index.ts",

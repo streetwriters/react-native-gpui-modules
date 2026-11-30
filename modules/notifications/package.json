@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/notifications",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Desktop notifications and scheduled reminders for React Native GPUI apps",
   "license": "MIT",
   "repository": {

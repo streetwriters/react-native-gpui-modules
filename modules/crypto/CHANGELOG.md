@@ -2,6 +2,10 @@
 
 All notable changes to `@react-native-gpui/crypto` are listed here. Each version's section becomes the notes of its GitHub release.
 
+## 0.0.3 - 2026-11-30
+
+- Published from CI through npm trusted publishing (OIDC) instead of an npm token.
+
 ## 0.0.2 - 2026-11-09
 
 - Enable the `alloc` feature of `aes-kw`, which AES key wrapping needs. The crate only compiled in an app that happened to enable it through another dependency.

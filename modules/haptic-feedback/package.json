@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/haptic-feedback",
-  "version": "3.0.0-alpha.1",
+  "version": "3.0.0-alpha.2",
   "description": "Adapter for react-native-haptic-feedback (MIT): plays the macOS haptic feedback of the trackpad",
   "license": "MIT",
   "main": "src/index.ts",

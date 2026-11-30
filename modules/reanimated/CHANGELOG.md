@@ -2,9 +2,10 @@
 
 All notable changes to `@react-native-gpui/reanimated` are listed here. Each version's section becomes the notes of its GitHub release.
 
-## Unreleased
+## 4.7.0-alpha.2 - 2026-11-30
 
 - Builds with MSVC 14.51 (Visual Studio 18): the members of the resolvable transform interpolator are defined in the class body, since that compiler cannot match their out-of-line definitions.
+- Published from CI through npm trusted publishing (OIDC) instead of an npm token.
 
 ## 4.7.0-alpha.1 - 2026-11-12
 

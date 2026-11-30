@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/safe-area-context",
-  "version": "5.10.0-alpha.0",
+  "version": "5.10.0-alpha.1",
   "description": "Adapter for react-native-safe-area-context (MIT): reports safe area insets for desktop windows, including windows with a custom title bar",
   "license": "MIT",
   "repository": {

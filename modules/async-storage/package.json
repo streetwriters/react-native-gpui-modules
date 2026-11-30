@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/async-storage",
-  "version": "3.1.0-alpha.1",
+  "version": "3.1.0-alpha.2",
   "description": "Adapter for @react-native-async-storage/async-storage (MIT): persistent key-value storage on the desktop renderer",
   "license": "MIT",
   "files": [

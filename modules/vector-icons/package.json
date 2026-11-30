@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/vector-icons",
-  "version": "11.0.0-alpha.0",
+  "version": "11.0.0-alpha.1",
   "description": "Adapter for @react-native-vector-icons/common (MIT): rasterizes icon font glyphs with the desktop renderer",
   "license": "MIT",
   "repository": {

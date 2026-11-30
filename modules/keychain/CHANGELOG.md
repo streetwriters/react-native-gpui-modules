@@ -2,9 +2,10 @@
 
 All notable changes to `@react-native-gpui/keychain` are listed here. Each version's section becomes the notes of its GitHub release.
 
-## Unreleased
+## 11.0.2 - 2026-11-30
 
 - Credential store names are scoped by `RN_GPUI_APP_DATA_DIR`: when it is set and non-empty, every service/server name gets a suffix from a short stable hash of the folder's canonical path, so copies of an app with separate data folders no longer share or delete each other's keys. JS still sees the original names. With the variable unset, names are unchanged. A scoped copy does not see the unscoped entries.
+- Published from CI through npm trusted publishing (OIDC) instead of an npm token.
 
 ## 11.0.1 - 2026-11-12
 

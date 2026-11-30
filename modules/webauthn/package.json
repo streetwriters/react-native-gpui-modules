@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/webauthn",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "FIDO2 security keys for React Native GPUI apps: resident credentials and the PRF (hmac-secret) extension over CTAP2 on USB",
   "license": "MIT",
   "repository": {

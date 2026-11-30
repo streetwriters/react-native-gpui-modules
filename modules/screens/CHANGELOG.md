@@ -2,9 +2,10 @@
 
 All notable changes to `@react-native-gpui/screens` are listed here. Each version's section becomes the notes of its GitHub release.
 
-## Unreleased
+## 4.28.0-alpha.3 - 2026-11-30
 
 - Builds against gpui-fast `1ad3cc3`.
+- Published from CI through npm trusted publishing (OIDC) instead of an npm token.
 
 ## 4.28.0-alpha.2 - 2026-11-12
 

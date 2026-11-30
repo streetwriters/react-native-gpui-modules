@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/linear-gradient",
-  "version": "2.8.0-alpha.1",
+  "version": "2.8.0-alpha.2",
   "description": "Adapter for react-native-linear-gradient (MIT): paints gradients with the desktop renderer",
   "license": "MIT",
   "main": "src/index.ts",

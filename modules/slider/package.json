@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/slider",
-  "version": "5.2.0-alpha.1",
+  "version": "5.2.0-alpha.2",
   "description": "Adapter for @react-native-community/slider (MIT): draws the slider with the desktop renderer",
   "license": "MIT",
   "main": "src/index.ts",
