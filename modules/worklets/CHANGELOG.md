@@ -5,6 +5,7 @@ All notable changes to `@react-native-gpui/worklets` are listed here. Each versi
 ## Unreleased
 
 - Supports `react-native-worklets` 0.15.x in place of 0.13.x, on React Native 0.87 and 0.89. Jobs scheduled on the UI thread run in the order they were scheduled, as on iOS.
+- `patch-sources.mjs` can put other files in the place of an upstream package's sources before it applies the patch.
 
 ## 0.13.0-alpha.2 - 2026-11-30
 

@@ -4,6 +4,7 @@
 #include <GPUIReanimatedSpec.h>
 #include <reanimated/NativeModules/ReanimatedModuleProxy.h>
 #include <reanimated/RuntimeDecorators/RNRuntimeDecorator.h>
+#include <reanimated/Tools/FeatureFlags.h>
 #include <reanimated/Tools/PlatformDepMethodsHolder.h>
 #include <worklets/Compat/StableApi.h>
 
@@ -26,6 +27,10 @@ bool animationTracingEnabled() {
 using facebook::jsi::Runtime;
 using reanimated::PlatformDepMethodsHolder;
 using reanimated::ReanimatedModuleProxy;
+
+// React Native's animation backend applies the updates itself.
+constexpr bool kFlushesUpdates =
+    !reanimated::StaticFeatureFlags::getFlag("USE_ANIMATION_BACKEND");
 
 PlatformDepMethodsHolder platformMethods(
     const std::shared_ptr<std::weak_ptr<ReanimatedModuleProxy>>& proxyHolder) {
@@ -58,8 +63,10 @@ PlatformDepMethodsHolder platformMethods(
       [](std::function<void(int, int)>, bool, bool) { return 0; };
   methods.unsubscribeFromKeyboardEvents = [](int) {};
   methods.maybeFlushUIUpdatesQueueFunction = [proxyHolder] {
-    if (auto proxy = proxyHolder->lock()) {
-      proxy->performOperations();
+    if constexpr (kFlushesUpdates) {
+      if (auto proxy = proxyHolder->lock()) {
+        proxy->performOperations();
+      }
     }
   };
   methods.attachPseudoSelector = [](facebook::react::Tag,
@@ -119,12 +126,14 @@ class Module final
     *proxyHolder = proxy_;
     // The platform runs the registries' pending updates after each frame's
     // animation callbacks, which is what applies a CSS transition or animation.
-    worklets->setAfterFrame(
-        [weak = std::weak_ptr<ReanimatedModuleProxy>(proxy_)] {
-          if (auto proxy = weak.lock()) {
-            proxy->performOperations();
-          }
-        });
+    if constexpr (kFlushesUpdates) {
+      worklets->setAfterFrame(
+          [weak = std::weak_ptr<ReanimatedModuleProxy>(proxy_)] {
+            if (auto proxy = weak.lock()) {
+              proxy->performOperations();
+            }
+          });
+    }
     proxy_->init(methods);
     proxy_->initializeFabric(uiManager);
     LOG(INFO) << "[gpui-reanimated] module proxy initialized";

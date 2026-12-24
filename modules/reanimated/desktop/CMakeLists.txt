@@ -54,11 +54,32 @@ endif()
 # is patched here too because Reanimated includes its headers.
 set(_reanimated_patch "${CMAKE_CURRENT_LIST_DIR}/patches/react-native-reanimated-4.9.0.patch")
 set(_worklets_patch "${_gpui_worklets_root}/desktop/patches/react-native-worklets-0.15.0.patch")
+# Loom has no shadow tree for Reanimated's layout animations to rewrite. Its own
+# adapter runs them, with its versions of the files that start them.
+if(LOOM_RENDERER)
+  execute_process(
+    COMMAND "${_gpui_node}" -e "process.stdout.write(require.resolve('react-native-loom/package.json', {paths: [process.argv[1]]}))" "${_gpui_app_root}"
+    RESULT_VARIABLE _loom_resolve_result
+    OUTPUT_VARIABLE _loom_package_json
+    OUTPUT_STRIP_TRAILING_WHITESPACE)
+  if(NOT _loom_resolve_result EQUAL 0 OR NOT EXISTS "${_loom_package_json}")
+    message(FATAL_ERROR "react-native-loom could not be resolved from ${_gpui_app_root}")
+  endif()
+  get_filename_component(_loom_root "${_loom_package_json}" DIRECTORY)
+  file(READ "${_reanimated_package_json}" _reanimated_manifest)
+  string(JSON _reanimated_version GET "${_reanimated_manifest}" version)
+  set(_loom_adapter "${_loom_root}/adapters/reanimated")
+  set(_reanimated_replacements "${_loom_adapter}/patched/${_reanimated_version}")
+  if(NOT EXISTS "${_reanimated_replacements}")
+    message(FATAL_ERROR "Loom has no adapter for react-native-reanimated ${_reanimated_version}; see ${_loom_adapter}/supported.json")
+  endif()
+endif()
 foreach(_patched reanimated worklets)
   execute_process(
     COMMAND "${_gpui_node}" "${_gpui_worklets_root}/desktop/patch-sources.mjs"
       "${_${_patched}_root}" "${_${_patched}_patch}"
       "${CMAKE_BINARY_DIR}/rn-gpui-patched/react-native-${_patched}"
+      ${_${_patched}_replacements}
     RESULT_VARIABLE _patch_result
     OUTPUT_VARIABLE _${_patched}_common
     ERROR_VARIABLE _patch_error
@@ -74,12 +95,14 @@ set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
 # Match the static feature-flag definition normally supplied by Reanimated's
 # CocoaPods/Gradle builds. Without this, FeatureFlags.h silently treats every
 # flag as false, including defaults which change how animated props are
-# committed through Fabric.
+# committed through Fabric. Loom applies animated props through React Native's
+# animation backend.
 execute_process(
   COMMAND "${_gpui_node}" -e
-    "const fs=require('fs'); const flags=JSON.parse(fs.readFileSync(process.argv[1],'utf8')); const app=JSON.parse(fs.readFileSync(process.argv[2],'utf8')); Object.assign(flags, app.reanimated?.staticFeatureFlags ?? {}); if(process.platform==='darwin' && !Object.hasOwn(app.reanimated?.staticFeatureFlags ?? {}, 'IOS_SYNCHRONOUSLY_UPDATE_UI_PROPS')) flags.IOS_SYNCHRONOUSLY_UPDATE_UI_PROPS=true; if(process.platform==='linux' && !Object.hasOwn(app.reanimated?.staticFeatureFlags ?? {}, 'LINUX_SYNCHRONOUSLY_UPDATE_UI_PROPS')) flags.LINUX_SYNCHRONOUSLY_UPDATE_UI_PROPS=true; process.stdout.write(Object.entries(flags).map(([key,value])=>'['+key+':'+value+']').join(''));"
+    "const fs=require('fs'); const flags=JSON.parse(fs.readFileSync(process.argv[1],'utf8')); const app=JSON.parse(fs.readFileSync(process.argv[2],'utf8')); Object.assign(flags, app.reanimated?.staticFeatureFlags ?? {}); if(process.argv[3]) Object.assign(flags, {USE_ANIMATION_BACKEND: true, FORCE_REACT_RENDER_FOR_SETTLED_ANIMATIONS: false}); if(process.platform==='darwin' && !Object.hasOwn(app.reanimated?.staticFeatureFlags ?? {}, 'IOS_SYNCHRONOUSLY_UPDATE_UI_PROPS')) flags.IOS_SYNCHRONOUSLY_UPDATE_UI_PROPS=true; if(process.platform==='linux' && !Object.hasOwn(app.reanimated?.staticFeatureFlags ?? {}, 'LINUX_SYNCHRONOUSLY_UPDATE_UI_PROPS')) flags.LINUX_SYNCHRONOUSLY_UPDATE_UI_PROPS=true; process.stdout.write(Object.entries(flags).map(([key,value])=>'['+key+':'+value+']').join(''));"
     "${_reanimated_root}/src/featureFlags/staticFlags.json"
     "${_gpui_app_root}/package.json"
+    ${_loom_adapter}
   RESULT_VARIABLE _reanimated_flags_result
   OUTPUT_VARIABLE _reanimated_feature_flags
   OUTPUT_STRIP_TRAILING_WHITESPACE
@@ -102,6 +125,17 @@ endif()
 set(_rn_codegen "${_gpui_app_root}/desktop/build/codegen/build/generated/ios/ReactCodegen")
 
 file(GLOB_RECURSE _reanimated_sources CONFIGURE_DEPENDS "${_reanimated_common}/reanimated/*.cpp")
+if(LOOM_RENDERER)
+  file(GLOB _loom_sources CONFIGURE_DEPENDS "${_loom_adapter}/cpp/*.cpp")
+  list(APPEND _reanimated_sources ${_loom_sources})
+  set_property(GLOBAL APPEND PROPERTY RN_GPUI_APP_CPP_INCLUDE_DIRS "${_loom_adapter}/cpp")
+  if(WIN32)
+    set_property(GLOBAL APPEND PROPERTY RN_GPUI_APP_CPP_INCLUDE_DIRS "${CMAKE_CURRENT_LIST_DIR}/windows")
+  endif()
+  set_property(GLOBAL APPEND PROPERTY RN_GPUI_APP_CPP_DEFINITIONS
+    "LOOM_REANIMATED_GE_4_8=1"
+    "LOOM_REANIMATED_GE_4_9=1")
+endif()
 set_property(GLOBAL APPEND PROPERTY RN_GPUI_APP_CPP_SOURCES
   ${_reanimated_sources}
   "${CMAKE_CURRENT_LIST_DIR}/cpp/GPUIReanimatedModule.cpp")

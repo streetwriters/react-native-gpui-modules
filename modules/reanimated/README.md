@@ -18,6 +18,18 @@ Install the regular npm release of `react-native-reanimated`. Its C++ needs smal
 
 Keep using `react-native-reanimated` as you do on iOS and Android; its JavaScript API is unchanged. Autolinking builds the desktop side when the app is built.
 
+Works with both renderers, Fabric and Loom. Loom supports specific Reanimated versions: 4.9.0 of the 4.9 releases, so pin that one in a Loom app.
+
+Shared element transitions are an experimental feature of Reanimated. Turn them on in the app's `package.json`:
+
+```json
+{
+  "reanimated": {
+    "staticFeatureFlags": { "ENABLE_SHARED_ELEMENT_TRANSITIONS": true }
+  }
+}
+```
+
 ## Documentation
 
 [Supported libraries](https://streetwriters.github.io/react-native-gpui/docs/supported-libraries)

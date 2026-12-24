@@ -5,6 +5,8 @@ All notable changes to `@react-native-gpui/reanimated` are listed here. Each ver
 ## Unreleased
 
 - Supports `react-native-reanimated` 4.9.x with Worklets 0.15.x in place of 4.7.x, on React Native 0.87 and 0.89.
+- Works with the Loom renderer on React Native 0.89, layout animations, shared transitions and CSS transitions included. It builds in the adapter Loom has for Reanimated.
+- Registers Reanimated's `REASharedTransitionBoundary` component, which shared element transitions need.
 
 ## 4.7.0-alpha.2 - 2026-11-30
 

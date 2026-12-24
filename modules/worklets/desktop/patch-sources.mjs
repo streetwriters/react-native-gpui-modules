@@ -2,10 +2,13 @@
 // Copies an upstream package's `Common/cpp` into a build directory and applies a
 // unified diff to the copy, so the app's node_modules is never modified.
 //
-//   node patch-sources.mjs <package root> <patch file> <output dir>
+//   node patch-sources.mjs <package root> <patch file> <output dir> [replacements dir]
+//
+// A file of the replacements directory takes the place of the source with its
+// name before the diff is applied.
 //
 // Prints the patched `Common/cpp` directory. The copy is reused while the
-// package version and the patch are unchanged.
+// package version, the patch and the replacements are unchanged.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -91,20 +94,44 @@ export function applyHunks(text, hunks, name) {
   return lines.join(crlf ? '\r\n' : '\n');
 }
 
-function main([packageRoot, patchFile, outputDir]) {
+/** Puts each file in the place of the one with its name somewhere in `target`. */
+export function replaceSources(target, replacements) {
+  const sources = fs
+    .readdirSync(target, { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile());
+  for (const { name, text } of replacements) {
+    const originals = sources.filter(source => source.name === name);
+    if (originals.length !== 1) {
+      throw new Error(`${originals.length} sources are named ${name}, not one`);
+    }
+    fs.writeFileSync(path.join(originals[0].parentPath, name), text);
+  }
+}
+
+function main([packageRoot, patchFile, outputDir, replacementsDir]) {
   if (!packageRoot || !patchFile || !outputDir) {
     throw new Error(
-      'usage: patch-sources.mjs <package root> <patch file> <output dir>',
+      'usage: patch-sources.mjs <package root> <patch file> <output dir> [replacements dir]',
     );
   }
   const manifest = JSON.parse(
     fs.readFileSync(path.join(packageRoot, 'package.json'), 'utf8'),
   );
   const patch = fs.readFileSync(patchFile, 'utf8');
-  const stamp = createHash('sha256')
+  const replacements = replacementsDir
+    ? fs
+        .readdirSync(replacementsDir)
+        .sort()
+        .map(name => ({
+          name,
+          text: fs.readFileSync(path.join(replacementsDir, name), 'utf8'),
+        }))
+    : [];
+  const hash = createHash('sha256')
     .update(`${manifest.name}@${manifest.version}\n`)
-    .update(patch)
-    .digest('hex');
+    .update(patch);
+  for (const { name, text } of replacements) hash.update(`${name}\n${text}`);
+  const stamp = hash.digest('hex');
   const target = path.join(outputDir, 'Common', 'cpp');
   const stampFile = path.join(outputDir, '.patched');
   const current = fs.existsSync(stampFile)
@@ -115,6 +142,7 @@ function main([packageRoot, patchFile, outputDir]) {
     fs.cpSync(path.join(packageRoot, 'Common', 'cpp'), target, {
       recursive: true,
     });
+    replaceSources(target, replacements);
     for (const file of parsePatch(patch)) {
       const full = path.join(target, file.path);
       const original = fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : '';
