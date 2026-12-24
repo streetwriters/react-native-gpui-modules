@@ -1,0 +1,35 @@
+{
+  "name": "@react-native-gpui/loom-motion",
+  "version": "0.1.0-alpha.0",
+  "description": "Adapter for @react-native-loom/motion (MIT): lets apps that read the device's motion run on desktops",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/streetwriters/react-native-gpui-modules.git",
+    "directory": "modules/loom-motion"
+  },
+  "homepage": "https://github.com/streetwriters/react-native-gpui-modules/tree/main/modules/loom-motion#readme",
+  "bugs": {
+    "url": "https://github.com/streetwriters/react-native-gpui-modules/issues"
+  },
+  "files": [
+    "desktop",
+    "react-native.config.js",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "peerDependencies": {
+    "@react-native-loom/motion": "0.1.x",
+    "react-native": "0.89.x"
+  },
+  "peerDependenciesMeta": {
+    "@react-native-loom/motion": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "latest"
+  }
+}

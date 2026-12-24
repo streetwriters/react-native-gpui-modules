@@ -12,6 +12,7 @@ module.exports = [
       'example/android/',
       'example/ios/',
       'gpui-kit-example/desktop/autolink/',
+      'loom-example/desktop/autolink/',
       'modules/*/desktop/patches/',
       'modules/gpui-kit/src/generated/',
       'tools/gpui-kit-gen/reference/js/',
@@ -24,6 +25,7 @@ module.exports = [
       '**/.eslintrc.js',
       'example/index.js',
       'gpui-kit-example/index.js',
+      'loom-example/index.js',
       '**/*.mjs',
       '**/*.cjs',
       '**/*.config.js',
@@ -47,6 +49,7 @@ module.exports = [
     files: [
       'example/**/*.{ts,tsx,js}',
       'gpui-kit-example/**/*.{ts,tsx,js}',
+      'loom-example/**/*.{ts,tsx,js}',
       'modules/gpui-kit/src/manual/**',
     ],
     rules: { 'react-native/no-inline-styles': 'off' },

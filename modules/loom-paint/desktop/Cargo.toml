@@ -1,0 +1,14 @@
+[package]
+name = "rn-gpui-loom-paint"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+react-native-gpui = { version = "0.1" }
+rn-gpui-sys = { version = "0.1" }
+gpui = { version = "0.2" }
+log = "0.4"
+# The same versions gpui is built with: how a stroke ends and joins, and the
+# pictures it rasterises.
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+lyon = "1.0"

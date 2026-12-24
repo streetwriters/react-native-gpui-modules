@@ -1,0 +1,78 @@
+{
+  "name": "loom-example",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "lint": "eslint .",
+    "start": "react-native start",
+    "desktop": "react-native run-desktop",
+    "test:e2e": "vitest run --config desktop/vitest.e2e.config.ts"
+  },
+  "reanimated": {
+    "staticFeatureFlags": {
+      "ENABLE_SHARED_ELEMENT_TRANSITIONS": true
+    }
+  },
+  "dependencies": {
+    "@react-native-gpui/codegen": "0.89.0-alpha.0",
+    "@react-native-gpui/core": "0.89.0-alpha.0",
+    "@react-native-gpui/hermes": "0.89.0-alpha.0",
+    "@react-native-gpui/loom-list": "*",
+    "@react-native-gpui/loom-motion": "*",
+    "@react-native-gpui/loom-paint": "*",
+    "@react-native-gpui/loom-transitions": "*",
+    "@react-native-gpui/reanimated": "*",
+    "@react-native-gpui/worklets": "*",
+    "react": "19.3.0",
+    "react-native": "0.89.1",
+    "react-native-reanimated": "4.9.0",
+    "react-native-worklets": "0.15.0"
+  },
+  "peerDependencies": {
+    "@react-native-loom/list": "0.1.x",
+    "@react-native-loom/motion": "0.1.x",
+    "@react-native-loom/paint": "0.1.x",
+    "@react-native-loom/transitions": "0.1.x",
+    "react-native-loom": "0.89.x"
+  },
+  "peerDependenciesMeta": {
+    "@react-native-loom/list": {
+      "optional": true
+    },
+    "@react-native-loom/motion": {
+      "optional": true
+    },
+    "@react-native-loom/paint": {
+      "optional": true
+    },
+    "@react-native-loom/transitions": {
+      "optional": true
+    },
+    "react-native-loom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@babel/preset-env": "^7.25.3",
+    "@babel/runtime": "^7.25.0",
+    "@react-native-community/cli": "21.1.2",
+    "@react-native-gpui/cli": "0.89.0-alpha.0",
+    "@react-native-gpui/testing": "0.89.0-alpha.0",
+    "@react-native/babel-preset": "0.89.1",
+    "@react-native/community-cli-plugin": "0.89.1",
+    "@react-native/eslint-config": "0.89.1",
+    "@react-native/metro-config": "0.89.1",
+    "@react-native/typescript-config": "0.89.1",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.3.0",
+    "eslint": "^8.19.0",
+    "pngjs": "^7.0.0",
+    "prettier": "2.8.8",
+    "typescript": "^6.0.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">= 22.11.0"
+  }
+}
