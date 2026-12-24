@@ -399,6 +399,24 @@ Recognized processPointer(const RawPointerEvent& pointer) {
   return events;
 }
 
+// A long press begins on a tick, and ticks come with frames. A hidden window
+// draws none by itself.
+void requestLongPressTicks() {
+  static bool requested = false;
+  bool pending = false;
+  {
+    std::lock_guard<std::mutex> lock(handlersMutex);
+    pending =
+        std::any_of(handlers.begin(), handlers.end(), [](const auto& entry) {
+          return isLongPress(entry.second) && entry.second.state == kBegan;
+        });
+  }
+  if (pending != requested) {
+    requested = pending;
+    rngpui::requestFrames("gesture-handler", pending);
+  }
+}
+
 class GPUIGestureHandlerModule final
     : public facebook::react::NativeRNGestureHandlerModuleSpec<
           GPUIGestureHandlerModule> {
@@ -531,6 +549,7 @@ create_gpui_gesture_handler_module(
   rngpui::registerPointerObserver(
       [](const rngpui::extension::RawPointerEvent& pointer) {
         auto events = processPointer(pointer);
+        requestLongPressTicks();
         if (auto module = currentModule.lock()) {
           for (auto& [name, payload] : events.deviceEvents) {
             module->emit(name, std::move(payload));

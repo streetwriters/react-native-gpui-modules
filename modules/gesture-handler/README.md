@@ -12,7 +12,7 @@ Install it next to `react-native-gesture-handler`:
 npm install react-native-gesture-handler@3.3.x @react-native-gpui/gesture-handler
 ```
 
-Gesture Handler needs Reanimated 4.7.x and Worklets 0.13.x, with their desktop packages [`@react-native-gpui/reanimated`](https://www.npmjs.com/package/@react-native-gpui/reanimated) and [`@react-native-gpui/worklets`](https://www.npmjs.com/package/@react-native-gpui/worklets).
+Gesture Handler needs Reanimated 4.9.x with Worklets 0.15.x, or Reanimated 4.7.x with Worklets 0.13.x, with their desktop packages [`@react-native-gpui/reanimated`](https://www.npmjs.com/package/@react-native-gpui/reanimated) and [`@react-native-gpui/worklets`](https://www.npmjs.com/package/@react-native-gpui/worklets).
 
 Keep using `react-native-gesture-handler` as you do on iOS and Android; its JavaScript API is unchanged. Autolinking builds the desktop side when the app is built.
 

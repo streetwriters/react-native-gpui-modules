@@ -2,6 +2,12 @@
 
 All notable changes to `@react-native-gpui/gesture-handler` are listed here. Each version's section becomes the notes of its GitHub release.
 
+## Unreleased
+
+- Supports React Native 0.89 as well as 0.87.
+- Accepts Reanimated 4.9.x with Worklets 0.15.x as well as 4.7.x with 0.13.x.
+- A long press begins on time in a window that is not drawing, with any version of Worklets.
+
 ## 3.3.0-alpha.2 - 2026-11-30
 
 - Published from CI through npm trusted publishing (OIDC) instead of an npm token.
