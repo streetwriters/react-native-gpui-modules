@@ -9,10 +9,10 @@ Part of [react-native-gpui](https://github.com/streetwriters/react-native-gpui),
 Install it next to `react-native-reanimated`:
 
 ```sh
-npm install react-native-reanimated@4.7.x @react-native-gpui/reanimated
+npm install react-native-reanimated@4.9.x @react-native-gpui/reanimated
 ```
 
-Reanimated needs Worklets, so install `react-native-worklets@0.13.x` and [`@react-native-gpui/worklets`](https://www.npmjs.com/package/@react-native-gpui/worklets) too.
+Reanimated needs Worklets, so install `react-native-worklets@0.15.x` and [`@react-native-gpui/worklets`](https://www.npmjs.com/package/@react-native-gpui/worklets) too.
 
 Install the regular npm release of `react-native-reanimated`. Its C++ needs small fixes to build with MSVC and on Linux; this package applies them to a copy in the desktop build directory and never changes `node_modules`.
 

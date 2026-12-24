@@ -15,6 +15,8 @@
 #include <vector>
 
 namespace gpui_worklets {
+class Scheduler;
+
 bool isOnMainThread();
 void noteMainThread();
 
@@ -41,7 +43,7 @@ class Module final : public facebook::react::NativeWorkletsModuleSpec<Module> {
  private:
   void initialize(facebook::jsi::Runtime& runtime);
 
-  std::shared_ptr<worklets::UIScheduler> uiScheduler_;
+  std::shared_ptr<Scheduler> uiScheduler_;
   std::shared_ptr<worklets::JSScheduler> jsScheduler_;
   std::shared_ptr<worklets::RNRuntimeStatus> runtimeStatus_;
   std::shared_ptr<worklets::WorkletsModuleProxyInitializer> initializer_;

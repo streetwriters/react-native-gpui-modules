@@ -17,7 +17,7 @@
     "jsSrcsDir": "src"
   },
   "peerDependencies": {
-    "react-native": "0.87.x",
+    "react-native": "0.87.x || 0.89.x",
     "@react-native-masked-view/masked-view": "0.3.x"
   },
   "repository": {

@@ -1,3 +1,15 @@
+--- a/worklets/Compat/StableApi.h
++++ b/worklets/Compat/StableApi.h
+@@ -13,6 +13,9 @@
+ #ifndef WORKLETS_STABLE_API_TARGET
+ #error "Define WORKLETS_STABLE_API_TARGET as a SemVer string in your native build settings to use the Worklets C++ API."
+ #define WORKLETS_STABLE_API_SINCE(version)
++#elif !defined(__clang__)
++// `diagnose_if` is a Clang attribute.
++#define WORKLETS_STABLE_API_SINCE(version)
+ #else
+ #include <array>
+ #include <cstddef>
 --- a/worklets/RunLoop/AsyncQueueImpl.cpp
 +++ b/worklets/RunLoop/AsyncQueueImpl.cpp
 @@ -4,6 +4,10 @@
@@ -11,7 +23,7 @@
  #include <memory>
  #include <queue>
  #include <string>
-@@ -69,7 +73,11 @@
+@@ -69,7 +73,11 @@ AsyncQueueImpl::AsyncQueueImpl(const std::string &name) : state_(std::make_share
      pthread_setname_np(pthread_self(), name.c_str());
      jni::ThreadScope::WithClassLoader([state]() { AsyncQueueImpl::runLoop(state); });
  #else
@@ -25,8 +37,9 @@
    });
 --- a/worklets/RunLoop/EventLoop.cpp
 +++ b/worklets/RunLoop/EventLoop.cpp
-@@ -1,5 +1,6 @@
+@@ -1,6 +1,7 @@
  #include <worklets/RunLoop/EventLoop.h>
+ #include <worklets/WorkletRuntime/WorkletRuntime.h>
  
 +#include <algorithm>
  #include <memory>
@@ -45,7 +58,7 @@
  #include <memory>
  #include <sstream>
  #include <string>
-@@ -116,15 +119,20 @@
+@@ -116,15 +119,20 @@ std::string JSISerializer::stringifyFunction(const jsi::Function &func) {
  }
  
  std::string JSISerializer::stringifyHostObject(jsi::HostObject &hostObject) {
@@ -72,7 +85,7 @@
 +++ b/worklets/Tools/SingleInstanceChecker.h
 @@ -4,7 +4,9 @@
  
- #include <react/debug/react_native_assert.h>
+ #include <worklets/Compat/ReactNativeDebug.h>
  
 +#ifndef _MSC_VER
  #include <cxxabi.h>
@@ -80,7 +93,7 @@
  
  #include <atomic>
  #include <cassert>
-@@ -50,10 +52,14 @@
+@@ -50,10 +52,14 @@ class SingleInstanceChecker {
  
  template <class T>
  SingleInstanceChecker<T>::SingleInstanceChecker() {
@@ -99,7 +112,7 @@
 +++ b/worklets/Tools/WorkletsJSIUtils.cpp
 @@ -2,6 +2,7 @@
  
- #include <react/debug/react_native_assert.h>
+ #include <worklets/Compat/ReactNativeDebug.h>
  
 +#include <iterator>
  #include <memory>

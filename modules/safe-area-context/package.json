@@ -25,7 +25,7 @@
     "!**/*.test.cjs"
   ],
   "peerDependencies": {
-    "react-native": "0.87.x",
+    "react-native": "0.87.x || 0.89.x",
     "react-native-safe-area-context": "5.10.x"
   },
   "codegenConfig": {

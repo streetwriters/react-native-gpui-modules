@@ -2,6 +2,10 @@
 
 All notable changes to `@react-native-gpui/worklets` are listed here. Each version's section becomes the notes of its GitHub release.
 
+## Unreleased
+
+- Supports `react-native-worklets` 0.15.x in place of 0.13.x, on React Native 0.87 and 0.89. Jobs scheduled on the UI thread run in the order they were scheduled, as on iOS.
+
 ## 0.13.0-alpha.2 - 2026-11-30
 
 - Published from CI through npm trusted publishing (OIDC) instead of an npm token.

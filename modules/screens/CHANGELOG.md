@@ -2,6 +2,10 @@
 
 All notable changes to `@react-native-gpui/screens` are listed here. Each version's section becomes the notes of its GitHub release.
 
+## Unreleased
+
+- Supports React Native 0.89 as well as 0.87.
+
 ## 4.28.0-alpha.3 - 2026-11-30
 
 - Builds against gpui-fast `1ad3cc3`.

@@ -2,6 +2,10 @@
 
 All notable changes to `@react-native-gpui/pdf` are listed here. Each version's section becomes the notes of its GitHub release.
 
+## Unreleased
+
+- Supports React Native 0.89 as well as 0.87.
+
 ## 0.0.3 - 2026-11-30
 
 - `THIRD_PARTY_NOTICES.md` is no longer regenerated on `prepack`, so packing needs no network access; run `npm run notices` after changing the pinned runtime revision.

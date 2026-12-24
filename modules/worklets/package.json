@@ -1,6 +1,6 @@
 {
   "name": "@react-native-gpui/worklets",
-  "version": "0.13.0-alpha.2",
+  "version": "0.15.0-alpha.0",
   "description": "Adapter for react-native-worklets (MIT): runs worklets on desktop, driven by the renderer's frame clock",
   "license": "MIT",
   "repository": {
@@ -25,8 +25,8 @@
     "!**/*.test.cjs"
   ],
   "peerDependencies": {
-    "react-native": "0.87.x",
-    "react-native-worklets": "0.13.x"
+    "react-native": "0.87.x || 0.89.x",
+    "react-native-worklets": "0.15.x"
   },
   "codegenConfig": {
     "name": "GPUIWorkletsSpec",

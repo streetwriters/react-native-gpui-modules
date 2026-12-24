@@ -23,7 +23,7 @@
     "jsSrcsDir": "src"
   },
   "peerDependencies": {
-    "react-native": "0.87.x",
+    "react-native": "0.87.x || 0.89.x",
     "@react-native-documents/picker": "11.0.x"
   },
   "homepage": "https://github.com/streetwriters/react-native-gpui-modules/tree/main/modules/documents-picker#readme",

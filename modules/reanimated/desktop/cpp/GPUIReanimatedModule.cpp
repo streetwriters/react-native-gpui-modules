@@ -14,6 +14,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <memory>
+#include <optional>
 #include <utility>
 
 namespace {
@@ -48,10 +49,14 @@ PlatformDepMethodsHolder platformMethods(
                std::chrono::steady_clock::now().time_since_epoch())
         .count();
   };
+  methods.isSensorAvailable = [](int) { return false; };
   methods.registerSensor =
       [](int, int, int, std::function<void(double[], int)>) { return 0; };
   methods.unregisterSensor = [](int) {};
   methods.setGestureStateFunction = [](int, int) {};
+  methods.subscribeForKeyboardEvents =
+      [](std::function<void(int, int)>, bool, bool) { return 0; };
+  methods.unsubscribeFromKeyboardEvents = [](int) {};
   methods.maybeFlushUIUpdatesQueueFunction = [proxyHolder] {
     if (auto proxy = proxyHolder->lock()) {
       proxy->performOperations();
@@ -65,6 +70,11 @@ PlatformDepMethodsHolder platformMethods(
   };
   methods.detachPseudoSelector = [](facebook::react::Tag,
                                     reanimated::PseudoSelector) {};
+  methods.obtainMountedViewProps =
+      [](facebook::react::Tag,
+         bool) -> std::optional<reanimated::MountedViewProps> {
+    return std::nullopt;
+  };
 #if defined(__APPLE__)
   methods.forceScreenSnapshotFunction = [](facebook::react::Tag) {
     return false;

@@ -36,6 +36,6 @@
     "!**/*.test.cjs"
   ],
   "peerDependencies": {
-    "react-native": "0.87.x"
+    "react-native": "0.87.x || 0.89.x"
   }
 }

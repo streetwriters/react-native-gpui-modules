@@ -34,7 +34,7 @@ get_filename_component(_worklets_root "${_worklets_package_json}" DIRECTORY)
 set(_reanimated_common "${_reanimated_root}/Common/cpp")
 set(_worklets_common "${_worklets_root}/Common/cpp")
 if(NOT EXISTS "${_reanimated_common}/reanimated/NativeModules/ReanimatedModuleProxy.h")
-  message(FATAL_ERROR "react-native-reanimated 4.7.x was not found in ${_gpui_app_root} or any ancestor node_modules directory")
+  message(FATAL_ERROR "react-native-reanimated 4.9.x was not found in ${_gpui_app_root} or any ancestor node_modules directory")
 endif()
 execute_process(
   COMMAND "${_gpui_node}" -e "process.stdout.write(require.resolve('@react-native-gpui/worklets/package.json', {paths: [process.argv[1]]}))" "${_gpui_app_root}"
@@ -46,14 +46,14 @@ if(NOT _gpui_worklets_resolve_result EQUAL 0 OR NOT EXISTS "${_gpui_worklets_pac
 endif()
 get_filename_component(_gpui_worklets_root "${_gpui_worklets_package_json}" DIRECTORY)
 if(NOT EXISTS "${_worklets_common}/worklets/Compat/StableApi.h")
-  message(FATAL_ERROR "react-native-worklets 0.13.x is required by GPUI Reanimated")
+  message(FATAL_ERROR "react-native-worklets 0.15.x is required by GPUI Reanimated")
 endif()
 
 # Upstream's C++ does not build with MSVC or on Linux as published; compile
 # patched copies in the build tree and leave node_modules untouched. Worklets
 # is patched here too because Reanimated includes its headers.
-set(_reanimated_patch "${CMAKE_CURRENT_LIST_DIR}/patches/react-native-reanimated-4.7.1.patch")
-set(_worklets_patch "${_gpui_worklets_root}/desktop/patches/react-native-worklets-0.13.0.patch")
+set(_reanimated_patch "${CMAKE_CURRENT_LIST_DIR}/patches/react-native-reanimated-4.9.0.patch")
+set(_worklets_patch "${_gpui_worklets_root}/desktop/patches/react-native-worklets-0.15.0.patch")
 foreach(_patched reanimated worklets)
   execute_process(
     COMMAND "${_gpui_node}" "${_gpui_worklets_root}/desktop/patch-sources.mjs"
@@ -90,10 +90,10 @@ endif()
 
 execute_process(
   COMMAND "${_gpui_node}" "${_react_native_root}/scripts/generate-codegen-artifacts.js"
-    --path "${_gpui_app_root}"
+    --path "${_reanimated_root}"
     --targetPlatform ios
     --outputPath "${_gpui_app_root}/desktop/build/codegen"
-    --source app
+    --source library
   RESULT_VARIABLE _reanimated_codegen_result
 )
 if(NOT _reanimated_codegen_result EQUAL 0)
@@ -112,5 +112,5 @@ set_property(GLOBAL APPEND PROPERTY RN_GPUI_APP_CPP_INCLUDE_DIRS
   "${_rn_codegen}"
   "${_gpui_worklets_root}/desktop/cpp")
 set_property(GLOBAL APPEND PROPERTY RN_GPUI_APP_CPP_DEFINITIONS
-  "REANIMATED_VERSION=4.7.1"
+  "REANIMATED_VERSION=4.9.0"
   "REANIMATED_FEATURE_FLAGS=\"${_reanimated_feature_flags}\"")

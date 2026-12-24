@@ -28,29 +28,6 @@ std::weak_ptr<gpui_worklets::Module> moduleInstance;
 std::atomic<uint64_t> workletFrames{0};
 std::atomic<uint64_t> workletRafRequests{0};
 
-class GPUIScheduler final : public worklets::UIScheduler {
- protected:
-  bool queryIsOnUIThread() const override {
-    return gpui_worklets::isOnMainThread();
-  }
-
- public:
-  void scheduleOnUI(std::function<void()> job) override {
-    static std::atomic<uint64_t> scheduled{0};
-    const auto count = ++scheduled;
-    if (animationTracingEnabled() && count <= 5) {
-      LOG(INFO) << "[gpui-worklets] scheduleOnUI count=" << count
-                << " onUI=" << isOnUIThread();
-    }
-    if (isOnUIThread()) {
-      job();
-      return;
-    }
-    UIScheduler::scheduleOnUI(std::move(job));
-    rngpui::requestFrames("worklets", true);
-  }
-};
-
 worklets::RuntimeBindings::NativeLoggingHook nativeLoggingHook() {
   return [](facebook::jsi::Runtime& runtime,
             const facebook::jsi::Value&,
@@ -92,12 +69,54 @@ void noteMainThread() {
   }
 }
 
+class Scheduler final : public worklets::UIScheduler {
+ public:
+  void scheduleOnUI(std::function<void()> job) override {
+    static std::atomic<uint64_t> scheduled{0};
+    const auto count = ++scheduled;
+    if (animationTracingEnabled() && count <= 5) {
+      LOG(INFO) << "[gpui-worklets] scheduleOnUI count=" << count
+                << " onUI=" << isOnUIThread();
+    }
+    if (canInvokeSync()) {
+      invokeSync(job, requestFrame);
+      return;
+    }
+    UIScheduler::scheduleOnUI(std::move(job));
+    if (isOnUIThread() && drainingUI_) {
+      return;
+    }
+    requestFrame();
+  }
+
+  void drain() {
+    triggerUI(requestFrame);
+  }
+
+  bool hasPendingJobs() const {
+    return !uiJobs_.empty();
+  }
+
+ protected:
+  bool queryIsOnUIThread() const override {
+    return isOnMainThread();
+  }
+
+ private:
+  static void requestFrame() {
+    rngpui::requestFrames("worklets", true);
+  }
+};
+
 Module::Module(std::shared_ptr<facebook::react::CallInvoker> jsInvoker)
     : NativeWorkletsModuleSpec(std::move(jsInvoker)) {}
 
 Module::~Module() {
   rngpui::reportPendingWork("worklets", 0);
   rngpui::requestFrames("worklets", false);
+  if (runtimeStatus_) {
+    runtimeStatus_->setDead();
+  }
   if (initializer_) {
     initializer_->invalidate();
   }
@@ -110,7 +129,7 @@ Module::~Module() {
 void Module::initialize(facebook::jsi::Runtime& runtime) {
   if (initializer_)
     return;
-  uiScheduler_ = std::make_shared<GPUIScheduler>();
+  uiScheduler_ = std::make_shared<Scheduler>();
   runtimeStatus_ = std::make_shared<worklets::RNRuntimeStatus>();
   jsScheduler_ = std::make_shared<worklets::JSScheduler>(
       runtime, jsInvoker_, [] { return true; });
@@ -213,12 +232,12 @@ void Module::onFrame(double timestampMs) {
   };
   try {
     if (uiScheduler_)
-      uiScheduler_->triggerUI();
+      uiScheduler_->drain();
   } catch (const facebook::jsi::JSError& error) {
     reportError(error);
   }
-  // Worklets has a perpetual native heartbeat even when its JS RAF queue is
-  // empty. Test synchronization observes application callbacks, not that beat.
+  // Worklets asks for frames of its own too. Test synchronization observes the
+  // application's callbacks, not those.
   if (std::getenv("RN_GPUI_TEST_DRIVER")) {
     if (auto runtime = uiRuntime()) {
       runtime->runSync([](facebook::jsi::Runtime& rt) {
@@ -304,6 +323,11 @@ void Module::onFrame(double timestampMs) {
     std::lock_guard<std::mutex> lock(callbacksMutex_);
     if (frameCallbacks_.empty()) {
       rngpui::requestFrames("worklets", false);
+      // A callback of this frame, or another thread, may have queued a job
+      // since the queue was drained.
+      if (uiScheduler_ && uiScheduler_->hasPendingJobs()) {
+        rngpui::requestFrames("worklets", true);
+      }
     }
   }
 }

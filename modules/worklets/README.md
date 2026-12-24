@@ -9,7 +9,7 @@ Part of [react-native-gpui](https://github.com/streetwriters/react-native-gpui),
 Install it next to `react-native-worklets`:
 
 ```sh
-npm install react-native-worklets@0.13.x @react-native-gpui/worklets
+npm install react-native-worklets@0.15.x @react-native-gpui/worklets
 ```
 
 Install the regular npm release of `react-native-worklets`. Its C++ needs small fixes to build with MSVC and on Linux; this package applies them to a copy in the desktop build directory and never changes `node_modules`.

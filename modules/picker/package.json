@@ -18,8 +18,8 @@
     "jsSrcsDir": "src"
   },
   "peerDependencies": {
-    "react-native": "0.87.x",
-    "@react-native-gpui/core": ">=0.87.0-alpha.0 <0.88.0",
+    "react-native": "0.87.x || 0.89.x",
+    "@react-native-gpui/core": ">=0.87.0-alpha.0 <0.88.0 || >=0.89.0-alpha.0 <0.90.0",
     "@react-native-picker/picker": "2.11.x"
   },
   "repository": {
