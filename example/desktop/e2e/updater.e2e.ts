@@ -217,7 +217,10 @@ test.skipIf(process.platform !== 'darwin')(
         await new Promise(resolve => setTimeout(resolve, 200));
       }
       expect(version()).toBe('2.0.0');
-      expect(fs.existsSync(`${installed}.old`)).toBe(false);
+      // The old copy goes once the new one is in its place.
+      await expect
+        .poll(() => fs.existsSync(`${installed}.old`), { timeout: 10000 })
+        .toBe(false);
       execFileSync('codesign', ['--verify', '--deep', '--strict', installed]);
     } finally {
       running?.disconnect();
