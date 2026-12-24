@@ -170,7 +170,7 @@ fn fetch(
 }
 
 fn transfer(
-    module_events: &crate::NativeFsEvents,
+    module_events: &crate::NativeFsCxxEvents,
     id: u32,
     url: String,
     dest: PathBuf,

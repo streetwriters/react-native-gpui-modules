@@ -2,6 +2,11 @@
 
 All notable changes to `@react-native-gpui/crypto` are listed here. Each version's section becomes the notes of its GitHub release.
 
+## Unreleased
+
+- Supports React Native 0.89 as well as 0.87.
+- An app that also targets iOS or Android builds with React Native 0.89, whose Codegen refuses a promise of an `ArrayBuffer` for those platforms. The spec is marked as C++ only.
+
 ## 0.0.3 - 2026-11-30
 
 - Published from CI through npm trusted publishing (OIDC) instead of an npm token.

@@ -374,7 +374,7 @@ mod tests {
     use tempfile::TempDir;
 
     use super::*;
-    use crate::native_fs_module;
+    use crate::native_fs_cxx_module;
 
     /// The async trait methods never actually suspend — they call these helpers
     /// directly — so a single-poll executor drives the generated glue without a
@@ -391,16 +391,16 @@ mod tests {
         }
     }
 
-    /// `NativeFsEvents` has a private emitter and no constructor, so a test
+    /// `NativeFsCxxEvents` has a private emitter and no constructor, so a test
     /// cannot call `RNFsModule::create` itself. Building the instance through the
     /// descriptor the bridge uses is the supported way in, and it exercises the
     /// generated glue as a bonus.
     fn module() -> Arc<dyn ModuleInstance> {
-        (native_fs_module::<crate::RNFsModule>().create)(EventEmitter::new(1))
+        (native_fs_cxx_module::<crate::RNFsModule>().create)(EventEmitter::new(1))
     }
 
     fn index(name: &str) -> usize {
-        native_fs_module::<crate::RNFsModule>()
+        native_fs_cxx_module::<crate::RNFsModule>()
             .methods
             .iter()
             .position(|method| method.name == name)

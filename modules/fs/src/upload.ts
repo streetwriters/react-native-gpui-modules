@@ -5,7 +5,7 @@
  * them, so nothing larger than a block is ever held in memory.
  */
 
-import NativeFs from './NativeFs';
+import NativeFs from './NativeFsCxx';
 import { nodeError, toPath, withContext, type NodeError } from './shared';
 
 export interface UploadOptions {

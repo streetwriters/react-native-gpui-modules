@@ -1,3 +1,3 @@
 fn main() {
-    rn_gpui_module_build::generate(&["../src/NativeFs.ts"]);
+    rn_gpui_module_build::generate(&["../src/NativeFsCxx.ts"]);
 }

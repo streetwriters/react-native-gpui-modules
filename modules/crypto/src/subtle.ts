@@ -1,4 +1,4 @@
-import NativeSubtle from './NativeSubtle';
+import NativeSubtle from './NativeSubtleCxx';
 
 type BufferSource = ArrayBuffer | ArrayBufferView;
 type KeyUsage =

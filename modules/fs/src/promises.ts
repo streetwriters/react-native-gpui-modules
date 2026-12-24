@@ -7,7 +7,7 @@
  * `dest`) that only a wrapper can know.
  */
 
-import NativeFs from './NativeFs';
+import NativeFs from './NativeFsCxx';
 import { constants } from './constants';
 import {
   checkBufferRange,

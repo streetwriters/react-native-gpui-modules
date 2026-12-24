@@ -19,7 +19,7 @@ use ureq::tls::{RootCerts, TlsConfig};
 use ureq::{Agent, SendBody};
 
 use crate::{
-    errors, DownloadHeader, NativeFsEvents, RNFsModule, UploadOptions, UploadProgress,
+    errors, DownloadHeader, NativeFsCxxEvents, RNFsModule, UploadOptions, UploadProgress,
     UploadResult,
 };
 
@@ -73,7 +73,7 @@ struct Body {
     sent: u64,
     total: u64,
     id: u32,
-    events: NativeFsEvents,
+    events: NativeFsCxxEvents,
     stop: Arc<AtomicBool>,
     last_progress: Instant,
 }
@@ -115,7 +115,7 @@ impl Read for Body {
 }
 
 fn run(
-    events: NativeFsEvents,
+    events: NativeFsCxxEvents,
     id: u32,
     url: String,
     path: PathBuf,

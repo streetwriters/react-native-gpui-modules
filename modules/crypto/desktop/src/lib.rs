@@ -129,8 +129,8 @@ fn hkdf(
     Ok(out)
 }
 
-impl NativeSubtleSpec for Subtle {
-    fn new(_events: NativeSubtleEvents) -> Self {
+impl NativeSubtleCxxSpec for Subtle {
+    fn new(_events: NativeSubtleCxxEvents) -> Self {
         Self
     }
 
@@ -182,5 +182,5 @@ impl NativeSubtleSpec for Subtle {
 }
 
 pub fn rn_gpui_register() {
-    rn_gpui_module::register(native_subtle_module::<Subtle>());
+    rn_gpui_module::register(native_subtle_cxx_module::<Subtle>());
 }

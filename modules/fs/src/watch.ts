@@ -12,7 +12,7 @@
  * that only `sendEvent` writes to, so it would never fire.
  */
 
-import NativeFs, { type WatchEvent } from './NativeFs';
+import NativeFs, { type WatchEvent } from './NativeFsCxx';
 import { toPath, withContext, type NodeError } from './shared';
 
 /** The event names Node uses for the two things a watcher reports. */

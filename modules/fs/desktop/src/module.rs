@@ -14,7 +14,7 @@ use std::sync::Mutex;
 
 use rn_gpui_module::{ModuleError, ModuleThread};
 
-use crate::NativeFsEvents;
+use crate::NativeFsCxxEvents;
 
 use crate::errors;
 
@@ -47,7 +47,7 @@ pub mod kind {
 }
 
 pub struct RNFsModule {
-    pub events: NativeFsEvents,
+    pub events: NativeFsCxxEvents,
     /// Open files, keyed by the number JS holds. The table belongs to the
     /// instance, so a reload closes every descriptor when it drops.
     ///
@@ -68,7 +68,7 @@ pub struct RNFsModule {
 }
 
 impl RNFsModule {
-    pub fn create(events: NativeFsEvents) -> Self {
+    pub fn create(events: NativeFsCxxEvents) -> Self {
         Self {
             events,
             files: Mutex::new(std::collections::HashMap::new()),

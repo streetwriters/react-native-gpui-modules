@@ -6,7 +6,7 @@
  * the request fails or is aborted.
  */
 
-import NativeFs from './NativeFs';
+import NativeFs from './NativeFsCxx';
 import { nodeError, toPath, withContext, type NodeError } from './shared';
 
 export interface DownloadOptions {

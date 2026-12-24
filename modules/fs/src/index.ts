@@ -12,7 +12,7 @@
  */
 
 import { constants } from './constants';
-import NativeFs from './NativeFs';
+import NativeFs from './NativeFsCxx';
 import {
   Dirent,
   FileHandle,

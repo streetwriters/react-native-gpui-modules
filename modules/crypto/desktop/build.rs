@@ -1,3 +1,3 @@
 fn main() {
-    rn_gpui_module_build::generate(&["../src/NativeSubtle.ts"]);
+    rn_gpui_module_build::generate(&["../src/NativeSubtleCxx.ts"]);
 }

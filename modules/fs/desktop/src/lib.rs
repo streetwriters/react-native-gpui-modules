@@ -1,7 +1,7 @@
 //! `@react-native-gpui/fs`: a Node-shaped file API for the desktop app.
 //!
-//! The TypeScript spec in `../src/NativeFs.ts` is the contract; the generator
-//! turns it into the `NativeFsSpec` trait implemented here. That trait is the
+//! The TypeScript spec in `../src/NativeFsCxx.ts` is the contract; the generator
+//! turns it into the `NativeFsCxxSpec` trait implemented here. That trait is the
 //! only thing the C++ bridge knows about, so the API surface is edited there and
 //! regenerated, never in this file.
 //!
@@ -37,8 +37,8 @@ pub use module::RNFsModule;
 
 use rn_gpui_module::{ArrayBuffer, ModuleError};
 
-impl NativeFsSpec for RNFsModule {
-    fn new(events: NativeFsEvents) -> Self {
+impl NativeFsCxxSpec for RNFsModule {
+    fn new(events: NativeFsCxxEvents) -> Self {
         Self::create(events)
     }
 
@@ -282,5 +282,5 @@ impl NativeFsSpec for RNFsModule {
 
 /// Called by the app's autolink shim, which keeps these modules linked in.
 pub fn rn_gpui_register() {
-    rn_gpui_module::register(native_fs_module::<RNFsModule>());
+    rn_gpui_module::register(native_fs_cxx_module::<RNFsModule>());
 }
